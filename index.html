@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>근거로 쓰는 주제·요지·제목</title>
+<style>
+:root{
+  --bg:#FAF4E4; --card:#FFFDF6; --line:#E3D9BF; --ink:#26332C; --soft:#566259;
+  --green:#2C6A4B; --green-d:#1F4F37; --mint:#E3EFDF; --mark:#FFE45E; --mark-soft:#FFF4B8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.65;
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 24px 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.btn{background:var(--green);color:#fff;border:2px solid var(--green);border-radius:14px;padding:9px 20px;font-weight:700}
+.btn:hover{background:var(--green-d);border-color:var(--green-d)}
+.btn.line{background:transparent;color:var(--green-d)}
+.btn.line:hover{background:var(--mint)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:6px 0;color:var(--green-d);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.soft{color:var(--soft)}
+.en{font-family:Georgia,"Times New Roman",serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* 시작 화면 */
+.hero{display:flex;gap:28px;align-items:center;padding:28px 0 36px}
+.hero h1{font-size:38px;line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
+.hero h1 mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit}
+.hero p{margin-top:12px;max-width:36em}
+.hero svg{width:110px;flex:none}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.pick{text-align:left;display:flex;flex-direction:column;gap:10px;width:100%}
+.pick:hover{border-color:var(--green)}
+.pick b{font-size:22px}
+.pick .en{font-size:19px;line-height:1.55;flex:1}
+.pick .go{color:var(--green-d);font-weight:700}
+
+/* 연습 화면 */
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.steps button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 18px}
+.steps button[aria-current]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.passage{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.passage h2{font-size:20px}
+.text{font-size:22px;line-height:2;margin:14px 0;word-break:normal}
+.s{cursor:pointer;border-radius:4px;padding:3px 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s:hover{background:var(--mark-soft)}
+.s[aria-pressed=true]{background:var(--mark)}
+.s i{font-style:normal;font-family:sans-serif;color:var(--green-d);margin-right:4px}
+.coach{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.coach svg{width:52px;flex:none}
+.bubble{background:var(--mint);border-radius:4px 18px 18px 18px;padding:12px 18px;flex:1}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.tabs button{border:0;border-bottom:4px solid var(--line);background:transparent;padding:8px 4px;font-size:20px}
+.tabs button[aria-selected=true]{border-color:var(--green);font-weight:800;color:var(--green-d)}
+.guide{margin-bottom:12px}
+.mine{border-left:4px solid var(--mark);padding:2px 0 2px 14px;margin-bottom:12px}
+textarea{width:100%;min-height:104px;border:2px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff;font-size:20px;line-height:1.6;resize:vertical}
+textarea:focus{outline:none;border-color:var(--green)}
+.acts{margin:12px 0 0}
+.fb{margin-top:18px;display:grid;gap:14px}
+.fb:empty{display:none}
+.msg{font-weight:700;font-size:20px}
+.ok{background:var(--mint);border-radius:14px;padding:14px 18px}
+.dots{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.dots li{border:2px dashed #B7B095;border-radius:999px;padding:2px 14px}
+.dots li.on{border:2px solid var(--green);background:var(--mint)}
+.hints{list-style:none;display:grid;gap:8px}
+.hints li{white-space:pre-wrap;background:var(--mark-soft);border-radius:12px;padding:10px 16px}
+.hints b{margin-right:6px}
+.ev{list-style:none;display:grid;gap:10px}
+.ev .role{font-weight:800;color:var(--green-d);margin-right:6px}
+.panel{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+summary{cursor:pointer;font-weight:700;color:var(--green-d);padding:4px 0}
+.vg{margin-top:12px}
+.vg h4{margin:0 0 6px;font-size:18px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.w{border:1px solid var(--line);background:#fff;border-radius:12px;padding:5px 13px;text-align:left}
+button.w:hover{border-color:var(--green);background:var(--mint)}
+.w .en{font-weight:700;margin-right:7px}
+.list{padding-left:1.2em}
+.list li{margin:4px 0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:4px;accent-color:var(--green);flex:none}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+
+/* 돌아보기 */
+.rev{display:grid;gap:20px}
+.rev h2{font-size:24px;margin-bottom:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px}
+.cmp h3{font-size:18px;color:var(--green-d)}
+.cmp .big{font-size:20px;white-space:pre-wrap}
+.cmp>div+div+div{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:900px){
+  .wrap{padding:16px 14px 48px}.card{padding:18px}
+  .cols,.cmp{grid-template-columns:minmax(0,1fr)}.cmp>div+div{border-top:1px solid var(--line);padding-top:14px}
+  .passage{position:static;max-height:none}
+  .hero{gap:16px}.hero h1{font-size:28px}.hero svg{width:68px}
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+"use strict";
+/* ===== 가상 자료 =====
+   key: 핵심 문장 / concepts: 답에 담겨야 할 개념(정규식은 인정할 유의어) */
+const PASSAGES = [
+{ name:"지문 1", field:"학습과 기억",
+  sents:[
+    {t:"Many students believe that rereading is the best way to learn.",role:"통념",fb:"많은 학생이 믿는 생각이에요. 글쓴이의 생각인지 However 뒤에서 확인해 보세요."},
+    {t:"However, reading the same page again only makes it feel familiar.",role:"반박",fb:"However로 통념을 뒤집어요. 다시 읽기의 한계를 말하는 문장이에요."},
+    {t:"When learners close the book and try to recall it, they discover what they do not know.",role:"근거",key:1,fb:"책을 덮고 떠올려 보는 방법과 그 효과를 보여 줘요.",nudge:"글쓴이가 권하는 방법이 구체적으로 나온 문장"},
+    {t:"This effort makes memory stronger.",role:"근거",fb:"떠올리려는 노력이 왜 좋은지 뒷받침해요."},
+    {t:"In short, testing yourself helps you learn more than reading again.",role:"결론",key:1,fb:"In short 뒤에서 결론을 말해요.",nudge:"글 전체를 짧게 정리하는 신호어가 있는 문장"}],
+  gloss:[["reread","다시 읽다"],["familiar","익숙한"],["recall","떠올리다"],["discover","발견하다"],["effort","노력"],["in short","요컨대"]],
+  concepts:{
+    test:{name:"스스로 시험해 보기·떠올리기",where:"③, ⑤번 문장에서 권하는 방법을 찾아보세요.",keyKo:"스스로 시험해 보기, 떠올리기",
+      ko:/시험|테스트|떠올|회상|인출|점검|기억해내|덮고|문제를?풀|퀴즈|되새/,
+      en:/\bself ?(test|quiz|check)|\btest(ing|s)?\b|\brecall|\bretriev|\bquiz|\bclos(e|ing) (the|your) book/,
+      words:[["self-testing","스스로 시험 보기"],["test yourself","스스로 시험해 보다"],["recall","떠올리다, 회상"],["retrieve","(기억을) 꺼내다"],["quiz yourself","스스로 퀴즈를 내다"]]},
+    reread:{name:"다시 읽기의 한계",where:"②, ⑤번 문장에서 글쓴이가 부족하다고 본 공부법을 찾아보세요.",keyKo:"다시 읽기, 반복해서 읽기",
+      ko:/(다시|반복|여러번|거듭|계속|단순히|그냥|또)[^.]{0,6}읽|읽기를?반복|재독|읽기만|읽는것보다|읽기보다|반복독서/,
+      en:/\bre ?read|\bread(ing)? [a-z ]{0,20}(again|repeatedly|over|twice)|\brepeated(ly)? read|\brepetitive read|\bthan reading|\b(just|simply|only) read/,
+      words:[["rereading","다시 읽기"],["read again","다시 읽다"],["repeated reading","반복해서 읽기"],["read repeatedly","반복해서 읽다"]]},
+    effect:{name:"학습·기억에 더 효과적임",where:"④, ⑤번 문장에서 그 방법이 무엇에 좋은지 찾아보세요.",keyKo:"학습, 기억, 더 효과적",
+      ko:/학습|공부|기억에|기억을|기억력|배우|배움|효과적|도움|낫다|나은|더좋|오래남|유리/,
+      en:/\blearn|\bmemor|\bstudy|\beffective|\bbetter|\bretain|\bretention|\bremember|\bimprove|\benhance|\bstrengthen|\bhelps?\b|\bbeats?\b|\boutperform/,
+      words:[["effective","효과적인"],["improve learning","학습을 향상하다"],["strengthen memory","기억을 강화하다"],["enhance","높이다, 강화하다"],["remember better","더 잘 기억하다"]]},
+    hook:{name:"그 방법의 효과나 대비",where:"④, ⑤번 문장에서 그 방법이 무엇보다, 왜 좋은지 찾아보세요.",keyKo:"학습, 기억, 힘, 다시 읽기보다",
+      ko:/학습|공부|기억|배우|배움|효과|도움|낫|나은|더좋|힘|비결|비밀|열쇠|읽기|읽는|읽지|진짜|최고/,
+      en:/\blearn|\bmemor|\bstudy|\beffective|\bbetter|\bbest|\bremember|\bimprove|\bbeats?\b|\bpower|\bsecret|\bkey\b|\bbenefit|\bread|\bre ?read|\bworks?\b|\bstronger|\boutperform/,
+      words:[["beat","~보다 낫다, 이기다"],["the power of","~의 힘"],["the key to","~의 열쇠"],["work better","더 효과가 있다"],["stronger memory","더 강한 기억"]]}},
+  reverse:{ko:/(시험|테스트|떠올|회상)[^.]{0,8}보다[^.]*(다시|반복|재독)/,en:/\b(rereading|read(ing)? again)\b(?!.*\b(less|not|never)\b).*\b(beats?|better than|more than|more effective than|outperforms?)\b.*\b(self|test|recall|quiz)/},
+  tasks:{
+    topic:{c:["test","effect"],
+      frameKo:"(        )이/가 (        )에 미치는 효과",frameEn:"the effect of (        ) on (        )",
+      ko:["스스로 시험해 보는 것이 학습에 주는 효과","떠올리기를 활용한 효과적인 공부법","기억을 강화하는 회상 연습의 이점"],
+      en:["the benefits of self-testing for learning","how recall strengthens memory","testing yourself as an effective way to study"]},
+    gist:{c:["test","reread","effect"],
+      frameKo:"(        )보다 (        )이/가 (        )에 더 효과적이다.",frameEn:"(        ) is more effective for (        ) than (        ).",
+      ko:["스스로 시험해 보는 것이 다시 읽는 것보다 학습에 더 효과적이다.","책을 덮고 떠올려 보면 반복해서 읽을 때보다 더 잘 배우게 된다.","공부할 때는 다시 읽기만 하지 말고 내용을 떠올려 봐야 기억에 오래 남는다."],
+      en:["Testing yourself is more effective for learning than rereading.","Recalling what you read helps you remember better than reading it again.","Students learn more when they quiz themselves instead of reading repeatedly."]},
+    title:{c:["test","hook"],
+      frameKo:"(        )의 힘 / 왜 (        )이/가 (        )보다 나을까?",frameEn:"The Power of (        ) / Why (        ) Beats (        )",
+      ko:["떠올리기의 힘","다시 읽지 말고 스스로 시험하라","책을 덮고 떠올리면 기억이 강해진다"],
+      en:["The Power of Recall","Test Yourself: The Key to Stronger Memory","Is Rereading Enough? Try Self-Testing"]}}
+},
+{ name:"지문 2", field:"환경과 소비",
+  sents:[
+    {t:"We often assume that throwing away a broken item and buying a new one saves time and money.",role:"통념",fb:"We often assume는 흔한 생각을 소개하는 표현이에요. Yet 뒤를 살펴보세요."},
+    {t:"Yet this habit hides costs that never appear on the price tag.",role:"반박",fb:"Yet으로 방향이 바뀌어요. 이제 글쓴이의 생각이 시작돼요."},
+    {t:"Every new product requires raw materials and energy, and every discarded one adds to growing piles of waste.",role:"근거",fb:"새로 사고 버리는 습관의 숨은 비용을 구체적으로 설명해요."},
+    {t:"Repairing an item, by contrast, keeps those resources in use for years longer.",role:"근거",key:1,fb:"by contrast로 고쳐 쓰기의 장점을 대비해 보여 줘요.",nudge:"버리기와 대비되는 행동의 장점이 나온 문장"},
+    {t:"It also changes how we see our belongings: a chair we have fixed ourselves becomes harder to throw away.",role:"예시",fb:"고친 의자를 예로 들어 물건을 보는 눈이 달라진다고 말해요."},
+    {t:"Therefore, choosing to repair rather than replace is a simple way to protect the environment and to value what we own.",role:"결론",key:1,fb:"Therefore 뒤에서 결론을 말해요.",nudge:"앞의 내용을 묶어 결론을 내리는 신호어가 있는 문장"}],
+  gloss:[["assume","당연히 여기다"],["price tag","가격표"],["raw material","원자재"],["discard","버리다"],["by contrast","반대로"],["belongings","소유물"],["replace","교체하다"]],
+  concepts:{
+    repair:{name:"고쳐 쓰기",where:"④, ⑥번 문장에서 글쓴이가 권하는 행동을 찾아보세요.",keyKo:"고쳐 쓰기, 수리",
+      ko:/고치|고쳐|고친|고칠|수리|수선/,en:/\brepair|\bfix|\bmend|\brestor/,
+      words:[["repair","수리하다, 수리"],["fix","고치다"],["mend","수선하다, 고치다"],["restore","복원하다"]]},
+    env:{name:"환경·자원 보호",where:"③, ④, ⑥번 문장에서 이 행동이 무엇을 아껴 주는지 찾아보세요.",keyKo:"환경 보호, 자원 절약, 쓰레기 줄이기",
+      ko:/환경|자원|쓰레기|지구|폐기물|자연|낭비/,en:/\benvironment|\bresource|\bwaste|\bplanet|\bearth|\bnature|\bsustainab|\beco\b|\bgreen/,
+      words:[["protect the environment","환경을 보호하다"],["save resources","자원을 아끼다"],["reduce waste","쓰레기를 줄이다"],["the planet","지구"],["sustainable","지속 가능한"]]},
+    value:{name:"물건을 소중히 여김",where:"⑤, ⑥번 문장에서 물건을 대하는 마음이 어떻게 바뀌는지 찾아보세요.",keyKo:"가진 물건을 소중히 여기기",
+      ko:/소중|아끼|아껴|가치|애착|귀하|애정/,en:/\bvalu|\bappreciat|\bcherish|\btreasure|\bcare (for|about)|\bcaring|\battach|\brespect/,
+      words:[["value","소중히 여기다"],["appreciate","가치를 알아보다"],["cherish","소중히 여기다"],["care for","아끼다, 돌보다"],["value what we own","가진 것을 소중히 여기다"]]},
+    gain:{name:"환경이나 물건에 주는 이점",where:"④, ⑥번 문장에서 이 행동의 좋은 점을 찾아보세요.",keyKo:"환경 보호, 물건의 가치",
+      ko:/환경|자원|쓰레기|지구|폐기물|자연|낭비|소중|아끼|아껴|가치|애착|이점|장점|좋은점/,
+      en:/\benvironment|\bresource|\bwaste|\bplanet|\bearth|\bnature|\bsustainab|\bgreen|\bvalu|\bappreciat|\bcherish|\btreasure|\bbenefit|\badvantage/,
+      words:[["benefits","이점"],["advantages","장점"],["protect the environment","환경을 보호하다"],["value","소중히 여기다"]]},
+    hook:{name:"그 행동의 가치나 대비",where:"①과 ⑥번 문장을 비교해, 무엇 대신 무엇을 하라는지 찾아보세요.",keyKo:"버리지 말고, 새로 사는 대신, 지구, 가치",
+      ko:/환경|자원|쓰레기|지구|자연|낭비|소중|아끼|아껴|가치|버리|버려|새것|새로|사지|교체|대신|힘|이유|숨은|이점/,
+      en:/\benvironment|\bresource|\bwaste|\bplanet|\bearth|\bgreen|\bvalu|\bappreciat|\bcherish|\breplac|\bbuy|\bnew\b|\bthrow|\bdiscard|\bpower|\bbenefit|\bhidden|\bbetter|\bbeats?\b|\bcost|\bsav|\binstead|\brather/,
+      words:[["replace","교체하다"],["throw away","버리다"],["instead of","~ 대신에"],["hidden value","숨은 가치"],["save the planet","지구를 구하다"]]}},
+  reverse:{ko:/(고치|고쳐|수리)[^.]{0,8}보다[^.]*(새로|구매|교체|버리)/,en:/\b(replac\w*|buying( a)? new\w*|throwing away)\b(?!.*\b(less|not|never|worse)\b).*\b(beats?|better than|rather than|instead of)\b.*\b(repair|fix|mend)/},
+  tasks:{
+    topic:{c:["repair","gain"],
+      frameKo:"(        )이/가 (        )에 주는 이점",frameEn:"the benefits of (        ) for (        )",
+      ko:["물건을 고쳐 쓰는 것이 환경에 주는 이점","수리해서 쓰는 습관의 가치","자원을 아끼고 물건을 소중히 하게 하는 수리"],
+      en:["the benefits of repairing broken items","how fixing things protects the environment","repair as a way to save resources and value belongings"]},
+    gist:{c:["repair","env","value"],
+      frameKo:"(        )은/는 (        )을/를 보호하고 (        )을/를 소중히 여기는 방법이다.",frameEn:"(        ) helps us protect (        ) and value (        ).",
+      ko:["물건을 새로 사기보다 고쳐 쓰면 환경을 보호하고 물건을 소중히 여기게 된다.","수리는 자원을 절약하고 가진 것의 가치를 알게 하는 방법이다.","고장 난 물건을 고쳐 쓰면 쓰레기가 줄고 물건을 아끼는 마음이 생긴다."],
+      en:["Repairing things helps us protect the environment and value what we own.","Fixing broken items reduces waste and makes us appreciate our belongings.","We should mend rather than replace things to save resources and cherish what we have."]},
+    title:{c:["repair","hook"],
+      frameKo:"(        ) 대신 (        ) / (        )의 숨은 가치",frameEn:"(        ), Don't (        ) / The Hidden Value of (        )",
+      ko:["버리지 말고 고쳐 쓰자","수리의 숨은 가치","고쳐 쓰는 손이 지구를 살린다"],
+      en:["Repair, Don't Replace","The Hidden Value of Fixing Things","Why Throw It Away? Mend It Instead"]}}
+},
+{ name:"지문 3", field:"인간관계와 소통",
+  sents:[
+    {t:"People often hesitate to ask for help because they fear looking incompetent.",role:"통념",fb:"사람들이 도움 요청을 망설이는 이유예요. 글쓴이도 같은 생각인지 다음 문장에서 확인해 보세요."},
+    {t:"In reality, those around us tend to see the situation quite differently.",role:"반박",fb:"In reality로 앞의 걱정이 사실과 다르다고 말해요."},
+    {t:"Imagine two new employees: one struggles in silence for days, while the other asks a colleague a thoughtful question.",role:"예시",fb:"두 신입 사원을 비교하는 예시예요. 예시가 무엇을 말하려는지 다음 문장을 보세요."},
+    {t:"The second not only solves the problem sooner but also gives the colleague a chance to feel trusted and useful.",role:"근거",key:1,fb:"not only A but also B로 도움 요청의 좋은 점 두 가지를 말해요.",nudge:"예시를 통해 좋은 점 두 가지를 말하는 문장"},
+    {t:"A simple request can thus turn a stranger into a partner.",role:"근거",fb:"작은 부탁이 관계를 바꾼다고 뒷받침해요."},
+    {t:"Asking for help, then, is not a sign of weakness but a skill that builds both competence and relationships.",role:"결론",key:1,fb:"not A but B에서 B가 글쓴이의 결론이에요.",nudge:"not A but B로 글쓴이의 생각을 분명히 밝힌 문장"}],
+  gloss:[["hesitate","망설이다"],["incompetent","무능한"],["struggle","애쓰다, 고생하다"],["colleague","동료"],["thoughtful","사려 깊은"],["competence","능력"],["weakness","약함, 약점"]],
+  concepts:{
+    ask:{name:"도움 요청하기",where:"①, ⑥번 문장에서 글이 계속 다루는 행동을 찾아보세요.",keyKo:"도움 요청, 도와 달라고 말하기",
+      ko:/도움[^.]{0,5}(요청|청|구하|구할|받)|요청|부탁|물어|질문|도와달/,
+      en:/\bask|\bhelp seeking|\bseek(ing)? (help|support|advice|assistance)|\brequest|\breach(ing)? out/,
+      words:[["ask for help","도움을 요청하다"],["seek support","도움을 구하다"],["request assistance","도움을 요청하다"],["reach out","도움을 청하다, 연락하다"]]},
+    notweak:{name:"약점이 아님",where:"①, ⑥번 문장에서 not A but B를 찾아 A가 무엇인지 보세요.",keyKo:"약함의 표시가 아니라 기술(강점)",
+      ko:/(약점|약함|약한|약하|나약|무능|부끄|창피)[^.]*(아니|아닌|아님|않|없|말)|강점|용기|기술/,
+      en:/\bnot\b.*\b(weak|incompeten|shame)|\b(weak\w*|incompeten\w*)\b.*\bnot\b|\bnever\b.*\bweak|\bno shame|\bisnt\b.*\bweak|\brather than\b.*\bweak|\bstrength|\bskill|\bcourage/,
+      words:[["not a sign of weakness","약함의 표시가 아닌"],["a skill","기술"],["a strength","강점"],["courage","용기"]]},
+    grow:{name:"능력과 관계를 키움",where:"④, ⑥번 문장에서 이 행동으로 무엇이 자라는지 찾아보세요.",keyKo:"능력, 관계, 신뢰",
+      ko:/관계|신뢰|유대|가까|친밀|동료|능력을|능력과|역량|성장|실력|문제를|연결/,
+      en:/\brelationship|\btrust|\bbond|\bconnect|\bcompeten(ce|t)|\babilit|\bgrow|\bsolv|\bpartner|\bteamwork|\bcloser/,
+      words:[["build relationships","관계를 쌓다"],["build trust","신뢰를 쌓다"],["competence","능력"],["connect people","사람들을 이어 주다"],["grow","성장하다"]]},
+    gain:{name:"요청이 주는 이점",where:"④, ⑥번 문장에서 이 행동의 좋은 점을 찾아보세요.",keyKo:"능력, 관계, 신뢰, 이점",
+      ko:/관계|신뢰|유대|가까|친밀|동료|능력|역량|성장|실력|이점|장점|좋은점|효과|강점|기술|가치/,
+      en:/\brelationship|\btrust|\bbond|\bconnect|\bcompeten(ce|t)|\babilit|\bgrow|\bbenefit|\badvantage|\bskill|\bstrength|\bvalue/,
+      words:[["benefits","이점"],["advantages","장점"],["build relationships","관계를 쌓다"],["a valuable skill","가치 있는 기술"]]},
+    hook:{name:"그 행동의 힘이나 새로운 시각",where:"⑥번 문장에서 이 행동을 무엇이라고 새롭게 부르는지 찾아보세요.",keyKo:"강점, 기술, 힘, 관계",
+      ko:/관계|신뢰|가까|동료|능력|성장|강점|기술|용기|힘|약점|약함|두려워|망설|부끄|이점|비결|연결/,
+      en:/\brelationship|\btrust|\bbond|\bconnect|\bcompeten(ce|t)|\bgrow|\bstrength|\bstrong|\bskill|\bcourage|\bpower|\bweak|\bfear|\bafraid|\bhesitate|\bshame|\bbenefit|\bbridge|\bpartner/,
+      words:[["strength","강점, 힘"],["the power of","~의 힘"],["a hidden skill","숨은 기술"],["don't be afraid","두려워하지 마라"],["a bridge","다리, 이어 주는 것"]]}},
+  reverse:{ko:/(도움|요청|부탁)[^.]*(약점이다|약함의표시(이)?다|약하다는뜻이다|무능함의표시(이)?다|무능하다는뜻이다)/,en:/\b(asking|seeking|requesting)\b[^.]*\bis (a )?(sign of )?(weak|incompeten)/},
+  tasks:{
+    topic:{c:["ask","gain"],
+      frameKo:"(        )이/가 (        )에 주는 이점",frameEn:"the benefits of (        ) for (        )",
+      ko:["도움을 요청하는 것의 이점","도움 요청이 능력과 관계에 주는 긍정적 효과","신뢰를 쌓는 방법으로서의 부탁"],
+      en:["the benefits of asking for help","how seeking support builds relationships","requesting assistance as a skill for growth"]},
+    gist:{c:["ask","notweak","grow"],
+      frameKo:"(        )은/는 약점이 아니라 (        )을/를 키우는 (        )이다.",frameEn:"(        ) is not (        ) but a way to build (        ).",
+      ko:["도움을 요청하는 것은 약점이 아니라 능력과 관계를 키우는 기술이다.","부탁은 부끄러운 일이 아니며 서로의 신뢰를 쌓게 해 준다.","도움을 청하는 용기는 문제를 해결하고 동료와 가까워지게 한다."],
+      en:["Asking for help is not a sign of weakness but a skill that builds relationships.","Seeking support is a strength that helps people grow and trust each other.","Reaching out takes courage, but it improves our abilities and connects us with others."]},
+    title:{c:["ask","hook"],
+      frameKo:"(        ), 약점이 아닌 (        )",frameEn:"(        ): A (        ), Not a Weakness",
+      ko:["도움 요청, 약점이 아닌 강점","부탁의 힘","망설이지 말고 물어보라"],
+      en:["Asking for Help: A Strength, Not a Weakness","The Power of Reaching Out","Afraid to Ask? It May Be Your Hidden Skill"]}}
+}];
+
+const TYPES={
+  topic:{n:"주제",be:"주제예요",g:"무엇에 관한 글인가요? 완전한 문장보다 짧은 명사구로 써요."},
+  gist:{n:"요지",be:"요지예요",g:"글쓴이가 하려는 말은 무엇인가요? 주어와 서술어가 있는 한 문장으로 써요."},
+  title:{n:"제목",be:"제목이에요",g:"글의 핵심을 압축해 붙이는 이름이에요. 짧고 눈에 띄게 써요."}};
+const STEPS=[["ev","근거 찾기"],["ko","한글로 쓰기"],["en","영어로 쓰기"],["rev","돌아보기"]];
+const NUM="①②③④⑤⑥⑦⑧⑨";
+const CHECKS=["글의 중심 내용과 같은가요?","비교나 주장의 방향이 글과 맞나요?","너무 넓거나 좁지 않은가요?"];
+
+/* ===== 상태 (저장하지 않음) ===== */
+const blank=()=>({text:"",res:null,hint:0,ok:null,self:false,marks:[false,false,false]});
+const fresh=()=>({step:"ev",tab:"topic",hl:new Set(),evRes:null,vocab:false,gloss:false,
+  a:{ko:{topic:blank(),gist:blank(),title:blank()},en:{topic:blank(),gist:blank(),title:blank()}}});
+const states=PASSAGES.map(fresh);
+let cur=null;
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const say=m=>{$("#live").textContent="";setTimeout(()=>$("#live").textContent=m,60)};
+
+/* ===== 답 확인 ===== */
+const normKo=s=>s.normalize("NFC").replace(/[^가-힣a-zA-Z0-9.]/g,"");
+const normEn=s=>s.toLowerCase().replace(/[’‘']/g,"").replace(/[^a-z0-9.]+/g," ").trim();
+function judge(p,type,lang,text){
+  const n=lang==="ko"?normKo(text):normEn(text), ids=p.tasks[type].c;
+  const hit=ids.filter(id=>p.concepts[id][lang].test(n));
+  const rev=p.reverse[lang].test(n);
+  return {hit,miss:ids.filter(id=>!hit.includes(id)),rev,ok:hit.length===ids.length&&!rev,tips:styleTips(type,lang,text.trim())};
+}
+const SMALL=new Set("a an the and but or nor for so yet to of in on at by as from with than into not vs".split(" "));
+function styleTips(type,lang,t){
+  const out=[];
+  if(lang==="ko"){
+    if(type==="topic"&&/다[.!]?$/.test(t))out.push("주제는 ‘~의 이점’, ‘~하는 방법’처럼 명사구로 끝내면 더 주제다워요.");
+    if(type==="gist"&&!/[다요까라자][.!?]?$/.test(t))out.push("요지는 ‘~이다’, ‘~해야 한다’처럼 완전한 문장으로 끝내 보세요.");
+    if(type==="title"&&t.length>28)out.push("제목으로는 조금 길어요. 꼭 필요한 말만 남겨 보세요.");
+    return out;
+  }
+  const words=t.match(/[A-Za-z][A-Za-z’']*/g)||[];
+  if(type==="topic"&&/\.$/.test(t))out.push("주제는 명사구로 쓰므로 마침표를 찍지 않아요.");
+  if(type==="gist"){
+    if(!/^[^a-z]*[A-Z]/.test(t))out.push("문장의 첫 글자는 대문자로 써요.");
+    if(!/[.!?]$/.test(t))out.push("완전한 문장이므로 끝에 마침표를 찍어요.");
+  }
+  if(type==="title"){
+    const low=words.filter((w,i)=>/^[a-z]/.test(w)&&(i===0||i===words.length-1||!SMALL.has(w)));
+    if(low.length)out.push("제목에서는 주요 단어의 첫 글자를 대문자로 써요: "+[...new Set(low)].map(w=>w[0].toUpperCase()+w.slice(1)).join(", "));
+    if(/[^.]\.$/.test(t))out.push("제목 끝에는 보통 마침표를 찍지 않아요.");
+    if(words.length>12)out.push("제목으로는 조금 길어요. 10단어 안팎으로 줄여 보세요.");
+    if(!out.length)out.push("대문자와 길이가 제목 형식에 잘 맞아요. 의문문이나 콜론(:)을 쓴 다른 제목도 만들어 보세요.");
+  }
+  return out;
+}
+function hintsFor(p,type,lang,a){
+  const t=p.tasks[type], miss=(a.res&&a.res.miss.length)?a.res.miss:t.c, cs=miss.map(id=>p.concepts[id]);
+  if(lang==="ko")return [["볼 문장",esc(cs[0].where)],["핵심어",esc(cs.map(c=>c.keyKo).join(" / "))],["문장 틀",esc(t.frameKo)]];
+  return [["담을 뜻","‘"+esc(cs[0].name)+"’을(를) 나타내는 영어 표현을 넣어 보세요."],
+    ["쓸 만한 어휘",cs.map(c=>c.words.slice(0,2).map(w=>`<span class="en">${esc(w[0])}</span> ${esc(w[1])}`).join(", ")).join(" / ")],
+    ["문장 틀",`<span class="en">${esc(t.frameEn)}</span>`]];
+}
+
+/* ===== 화면 ===== */
+const PEN=`<svg viewBox="0 0 60 84" aria-hidden="true"><path d="M20 4h20l4 18H16z" fill="#FFE45E" stroke="#26332C" stroke-width="2.5" stroke-linejoin="round"/><rect x="9" y="22" width="42" height="56" rx="11" fill="#2C6A4B" stroke="#26332C" stroke-width="2.5"/><circle cx="22" cy="45" r="3.4" fill="#FFFDF6"/><circle cx="38" cy="45" r="3.4" fill="#FFFDF6"/><path d="M22 56q8 8 16 0" fill="none" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/></svg>`;
+const coach=m=>`<div class="coach">${PEN}<div class="bubble">${m}</div></div>`;
+const S=()=>states[cur], P=()=>PASSAGES[cur];
+const countOk=s=>["ko","en"].reduce((n,l)=>n+Object.values(s.a[l]).filter(a=>a.ok).length,0);
+
+function render(){
+  const k=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
+  const old=$(".passage"),sc=old?old.scrollTop:0;
+  $("#app").innerHTML=cur===null?home():S().step==="rev"?review():practice();
+  if($(".passage"))$(".passage").scrollTop=sc;
+  const t=$("#ans");if(t)t.selectionStart=t.selectionEnd=t.value.length;
+  if(k){const el=document.querySelector(`[data-k="${k}"]`);if(el)el.focus({preventScroll:true})}
+}
+function home(){
+  return `<header class="hero">${PEN}<div><h1>답보다 먼저, <mark>근거</mark>를 찾아요</h1>
+  <p>지문에서 근거를 형광펜으로 칠하고, 주제·요지·제목을 한글로 쓴 다음 영어로 완성해요. 정답은 하나가 아니에요. 뜻이 통하면 내 표현도 답이 될 수 있어요.</p></div></header>
+  <h2 class="sr">지문 고르기</h2><div class="picks">${PASSAGES.map((p,i)=>{const n=countOk(states[i]);
+    return `<button class="card pick" data-act="open" data-v="${i}" data-k="open${i}"><b>${p.name}. ${p.field}</b><span class="soft">${p.sents.length}문장</span><span class="en">${esc(p.sents[0].t)}</span><span class="go">${n?`6개 중 ${n}개 완성, 이어서 하기`:"연습 시작하기"}</span></button>`}).join("")}</div>
+  <p class="soft" style="margin-top:22px">지문은 모두 수업용으로 만든 가상 자료예요. 쓴 내용은 저장되지 않으니 새로고침하면 처음부터 시작해요.</p>`;
+}
+function topbar(){
+  return `<div class="top"><button class="link" data-act="home" data-k="home">지문 다시 고르기</button><nav aria-label="연습 단계"><ol class="steps">${STEPS.map(([id,n],i)=>`<li><button data-act="step" data-v="${id}" data-k="step${id}" ${S().step===id?'aria-current="step"':""}>${i+1}. ${n}</button></li>`).join("")}</ol></nav></div>`;
+}
+const sentences=on=>P().sents.map((x,i)=>{const h=S().hl.has(i);
+  return on?`<span class="s" role="button" tabindex="0" aria-pressed="${h}" data-act="hl" data-v="${i}" data-k="s${i}"><i>${NUM[i]}</i>${esc(x.t)}</span>`
+  :`<span class="s" style="cursor:default" ${h?'aria-pressed="true"':""}><i>${NUM[i]}</i>${esc(x.t)}</span>`}).join(" ");
+function practice(){
+  const s=S(),p=P();
+  return topbar()+`<div class="cols"><section class="card passage"><h2>${p.name}. ${p.field}</h2>
+    <p class="soft">문장을 누르면 형광펜이 칠해지고, 다시 누르면 지워져요.</p>
+    <p class="text en" lang="en">${sentences(true)}</p>
+    <details ${s.gloss?"open":""} data-d="gloss"><summary>지문 어휘 뜻 보기</summary><div class="words" style="margin-top:8px">${p.gloss.map(w=>`<span class="w"><span class="en">${w[0]}</span>${w[1]}</span>`).join("")}</div></details>
+  </section><section class="card">${s.step==="ev"?evidence():writing()}</section></div>`;
+}
+function evidence(){
+  const s=S();
+  return coach("글쓴이가 정말 하고 싶은 말은 어디에 있을까요? 답을 뒷받침할 <b>핵심 문장</b>을 골라 칠해 보세요. However, Therefore 같은 신호어가 단서예요.")+
+  `<div class="row"><button class="btn" data-act="evcheck" data-k="evcheck">근거 확인</button><button class="btn line" data-act="hlclear" data-k="hlclear">모두 지우기</button></div>
+  <div class="fb">${s.evRes||""}</div>
+  <div class="foot"><span></span><button class="btn ${s.evRes?"":"line"}" data-act="step" data-v="ko" data-k="next">한글로 쓰러 가기</button></div>`;
+}
+function checkEvidence(){
+  const s=S(),p=P(),hl=[...s.hl].sort((a,b)=>a-b);
+  if(!hl.length){s.evRes=`<p class="msg">아직 칠한 문장이 없어요. 왼쪽 지문에서 중요해 보이는 문장을 눌러 보세요.</p>`;return}
+  const keys=p.sents.map((x,i)=>x.key?i:-1).filter(i=>i>=0),found=keys.filter(i=>s.hl.has(i)),left=keys.filter(i=>!s.hl.has(i));
+  let h=found.length?`<p class="msg ok">핵심 근거를 찾았어요! ${esc(p.sents[found[found.length-1]].fb)}</p>`:`<p class="msg">좋은 출발이에요! 칠한 문장의 역할을 읽고 핵심 문장을 더 찾아보세요.</p>`;
+  const rest=hl.filter(i=>i!==found[found.length-1]);
+  if(rest.length)h+=`<ul class="ev">${rest.map(i=>`<li>${NUM[i]} <span class="role">${p.sents[i].role}</span>${esc(p.sents[i].fb)}</li>`).join("")}</ul>`;
+  if(left.length)h+=`<ul class="hints"><li>더 찾아볼 문장: ${esc(p.sents[left[0]].nudge)}</li></ul>`;
+  else if(hl.length>keys.length+1)h+=`<p>핵심 문장이 모두 들어 있어요. 이제 꼭 필요한 문장만 남기고 지워 볼까요?</p>`;
+  else h+=`<p>핵심 문장을 모두 찾았어요. 이 근거로 답을 써 봅시다.</p>`;
+  s.evRes=h;
+}
+function writing(){
+  const s=S(),p=P(),L=s.step,ty=s.tab,T=TYPES[ty],a=s.a[L][ty],hl=[...s.hl].sort((x,y)=>x-y);
+  const intro=L==="ko"?"칠한 근거를 바탕으로 내 말로 써 보세요. 완벽하지 않아도 괜찮아요. 힌트가 하나씩 도와줄게요.":"한글 답을 영어로 옮겨 볼까요? 막히면 어휘 상자를 열어 보세요. 같은 뜻의 다른 단어를 써도 좋아요.";
+  const ko=s.a.ko[ty].text.trim();
+  return coach(intro)+`<div class="tabs" role="tablist" aria-label="쓸 내용">${Object.entries(TYPES).map(([id,t])=>`<button role="tab" aria-selected="${id===ty}" data-act="tab" data-v="${id}" data-k="tab${id}">${t.n}${s.a[L][id].ok?" ✓":""}</button>`).join("")}</div>
+  <p class="guide" id="guide">${T.g}</p>
+  ${L==="ko"?`<p class="mine">${hl.length?`내가 칠한 근거: ${hl.map(i=>NUM[i]).join(", ")}`:"아직 칠한 근거가 없어요. 지문에서 핵심 문장을 먼저 칠해 보세요."}</p>`
+    :`<p class="mine">${ko?`내 한글 답: ${esc(ko)}`:"한글 답이 비어 있어요. 한글로 먼저 쓰면 영작이 쉬워져요."}</p>`}
+  <label class="sr" for="ans">${T.n} ${L==="ko"?"한글":"영어"} 답</label>
+  <textarea id="ans" data-k="ans" aria-describedby="guide" ${L==="en"?'lang="en" class="en" spellcheck="true"':""} placeholder="${L==="ko"?`${T.n}${ty==="title"?"을":"를"} 한글로 써 보세요`:"영어로 써 보세요"}">${esc(a.text)}</textarea>
+  <div class="row acts"><button class="btn" data-act="check" data-k="check">확인</button><button class="btn line" data-act="hint" data-k="hint" ${a.ok||a.hint>=3?"disabled":""}>${a.hint?"다음 힌트":"힌트 보기"}</button></div>
+  <div class="fb" id="fb">${feedback()}</div>
+  ${L==="en"?vocab():""}${ty==="title"?titleTips(L):""}${nextBar()}`;
+}
+function feedback(){
+  const s=S(),p=P(),L=s.step,ty=s.tab,a=s.a[L][ty],r=a.res,T=TYPES[ty];let h="";
+  if(a.ok){
+    h+=`<div class="ok"><p class="msg">${a.ok==="self"?"스스로 점검해서 인정한 답이에요. 근거까지 설명할 수 있다면 충분해요!":`핵심 의미가 담긴 ${T.be}!`}</p>${L==="en"?"<p>앱은 뜻만 확인해요. 주어와 동사, 철자는 한 번 더 살펴보세요.</p>":""}</div>`;
+    h+=tips(r)+`<details><summary>다르게 표현한 예시 답안 보기</summary>${samples()}</details>`;
+    return h;
+  }
+  if(r){
+    if(r.empty)h+=`<p class="msg">${r.empty}</p>`;
+    else{
+      const all=r.hit.length+r.miss.length;
+      h+=`<p class="msg">${r.rev?"핵심 개념은 보이는데, 주장의 방향이 글과 반대인 것 같아요. 결론 문장을 다시 읽어 보세요.":r.hit.length?`핵심 개념 ${all}개 중 ${r.hit.length}개(${r.hit.map(i=>p.concepts[i].name).join(", ")})를 담았어요.${r.miss.length===1?" 거의 다 왔어요!":""}`:"아직 핵심 개념을 찾지 못했어요. 괜찮아요, 힌트부터 볼까요?"}</p>
+      <ul class="dots">${r.hit.map(i=>`<li class="on">✓ ${p.concepts[i].name}</li>`).join("")}${r.miss.map(()=>"<li>아직 숨은 개념</li>").join("")}</ul>`;
+    }
+  }
+  if(a.hint){const hs=hintsFor(p,ty,L,a);
+    h+=`<ol class="hints">${hs.slice(0,a.hint).map((x,i)=>`<li><b>힌트 ${i+1}. ${x[0]}</b> ${x[1]}</li>`).join("")}</ol>`}
+  if(r&&!r.empty){
+    h+=tips(r);
+    if(!a.self)h+=`<p>뜻은 맞는데 앱이 못 알아본 것 같나요? <button class="link" data-act="self" data-k="self">스스로 점검하기</button></p>`;
+    else h+=`<div class="panel" style="margin-top:0"><p class="msg">예시 답안과 비교해 보세요</p>${samples()}
+      <div style="margin:10px 0">${CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" data-mark="${i}" data-k="m${i}" ${a.marks[i]?"checked":""}>${c}</label>`).join("")}</div>
+      <button class="btn" data-act="accept" data-k="accept" ${a.marks.every(Boolean)?"":"disabled"}>내 답 인정하기</button></div>`;
+  }
+  return h;
+}
+const tips=r=>r&&r.tips&&r.tips.length?`<div><b>형식 팁</b><ul class="list">${r.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:"";
+const samples=()=>`<ul class="list ${S().step==="en"?"en":""}">${P().tasks[S().tab][S().step].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+function vocab(){
+  const s=S(),p=P();
+  return `<details class="panel" data-d="vocab" ${s.vocab?"open":""}><summary>어휘 상자 열기</summary><p class="soft">누르면 답안 칸에 들어가요. 같은 묶음 안에서는 비슷한 뜻이니 골라 쓰고, 문장에 맞게 형태를 바꿔 보세요.</p>
+  ${p.tasks[s.tab].c.map(id=>p.concepts[id]).map(c=>`<div class="vg"><h4>${c.name}</h4><div class="words">${c.words.map(w=>`<button class="w" data-act="word" data-v="${esc(w[0])}"><span class="en">${esc(w[0])}</span>${w[1]}</button>`).join("")}</div></div>`).join("")}</details>`;
+}
+function titleTips(L){
+  return `<details class="panel" data-d="tt" open><summary>제목 형식과 스타일 팁</summary>${L==="ko"?
+  `<ul class="list"><li><b>명사구</b>: 핵심어로 짧게. 예) 아침 산책의 힘</li><li><b>의문문</b>: 궁금하게. 예) 우리는 왜 하품을 할까?</li><li><b>권유</b>: 행동을 권하기. 예) 잠시 멈추고 하늘을 보라</li><li><b>콜론(:)</b>: 핵심어 뒤에 설명. 예) 하품: 뇌가 보내는 신호</li></ul>`:
+  `<ul class="list"><li><b>명사구</b>: <span class="en">The Power of Morning Walks</span> 아침 산책의 힘</li><li><b>의문문</b>: <span class="en">Why Do We Yawn?</span> 우리는 왜 하품을 할까?</li><li><b>명령문</b>: <span class="en">Stop and Look at the Sky</span> 멈추고 하늘을 보라</li><li><b>콜론(:)</b>: <span class="en">Yawning: A Signal from the Brain</span> 하품, 뇌의 신호</li><li><b>대문자</b>: 첫 단어, 마지막 단어, 주요 단어는 대문자로 시작해요. 중간의 <span class="en">a, the, of, to, and</span>는 소문자로 써요.</li><li><b>마침표</b>: 제목 끝에는 보통 찍지 않아요.</li></ul>`}</details>`;
+}
+function nextBar(){
+  const s=S(),ks=Object.keys(TYPES),i=ks.indexOf(s.tab);let act,v,l;
+  if(i<2){act="tab";v=ks[i+1];l=TYPES[v].n+" 쓰러 가기"}
+  else if(s.step==="ko"){act="step";v="en";l="영어로 쓰러 가기"}
+  else{act="step";v="rev";l="돌아보기"}
+  return `<div class="foot"><span></span><button class="btn line" data-act="${act}" data-v="${v}" data-k="next">${l}</button></div>`;
+}
+function review(){
+  const s=S(),p=P(),n=countOk(s);
+  const mine=(l,ty)=>{const a=s.a[l][ty],t=a.text.trim();
+    return `<div><h3>내 ${l==="ko"?"한글":"영어"} 답${t?(a.ok==="auto"?" (핵심 의미 확인)":a.ok==="self"?" (스스로 인정)":" (더 다듬어 볼 답)"):""}</h3><p class="big ${l==="en"?"en":""}">${t?esc(t):'<span class="soft">아직 쓰지 않았어요.</span>'}</p>${a.ok?"":`<button class="link" data-act="goto" data-v="${l},${ty}">${t?"다듬으러 가기":"쓰러 가기"}</button>`}</div>`};
+  /* 답을 쓰기 전에는 예시 답안을 가려 둔다 */
+  const samp=(l,ty)=>`<div><h3>예시 답안</h3>${s.a[l][ty].text.trim()?`<ul class="list ${l==="en"?"en":""}">${p.tasks[ty][l].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<p class="soft">내 답을 먼저 쓰면 보여요.</p>'}</div>`;
+  return topbar()+coach(n===6?"주제, 요지, 제목을 한글과 영어로 모두 완성했어요! 내 답의 근거를 짝에게 설명해 보세요.":`6개 중 ${n}개를 완성했어요. 내 답과 예시 답안을 비교하고, 형광펜 문장이 내 답을 뒷받침하는지 살펴보세요.`)+
+  `<div class="rev"><section class="card"><h2>내가 찾은 근거</h2>${s.hl.size?"":'<p class="soft">칠한 문장이 없어요.</p>'}<p class="text en" lang="en">${sentences(false)}</p></section>
+  ${Object.keys(TYPES).map(ty=>`<section class="card"><h2>${TYPES[ty].n}</h2><div class="cmp">${mine("ko",ty)}${samp("ko",ty)}${mine("en",ty)}${samp("en",ty)}</div></section>`).join("")}
+  <div class="row"><button class="btn" data-act="home">다른 지문 고르기</button></div></div>`;
+}
+
+/* ===== 동작 ===== */
+function act(name,v){
+  if(name==="open"){cur=+v;render();scrollTo(0,0);return}
+  if(name==="home"){cur=null;render();scrollTo(0,0);return}
+  const s=S(),a=()=>s.a[s.step][s.tab];
+  switch(name){
+    case"step":s.step=v;render();scrollTo(0,0);return;
+    case"goto":[s.step,s.tab]=v.split(",");render();scrollTo(0,0);return;
+    case"tab":s.tab=v;break;
+    case"hl":s.hl.has(+v)?s.hl.delete(+v):s.hl.add(+v);s.evRes=null;break;
+    case"hlclear":s.hl.clear();s.evRes=null;break;
+    case"evcheck":checkEvidence();break;
+    case"check":{
+      const x=a(),t=x.text.trim();x.ok=null;x.self=false;x.marks=[false,false,false];
+      if(!t)x.res={empty:"답을 먼저 써 보세요. 단어 하나로 시작해도 좋아요.",miss:[]};
+      else if(s.step==="en"&&/[가-힣]/.test(t))x.res={empty:"한글이 섞여 있어요. 모르는 단어는 어휘 상자에서 찾아 영어로 바꿔 보세요.",miss:[]};
+      else{x.res=judge(P(),s.tab,s.step,t);if(x.res.ok)x.ok="auto";else x.hint=Math.max(1,x.hint)}
+      break}
+    case"hint":{const x=a();x.hint=Math.min(3,x.hint+1);break}
+    case"self":a().self=true;break;
+    case"accept":{const x=a();if(x.text.trim()&&x.marks.every(Boolean))x.ok="self";break}
+    case"word":insertWord(v);return;
+  }
+  render();
+  if(["check","evcheck","hint","accept"].includes(name)){const m=$(".fb");if(m){say(m.innerText);
+    if(m.getBoundingClientRect().top>innerHeight-120)m.scrollIntoView({block:"center"})}}
+}
+function insertWord(w){
+  const t=$("#ans"),i=t.selectionStart,j=t.selectionEnd,b=t.value.slice(0,i),e=t.value.slice(j);
+  const ins=(b&&!/\s$/.test(b)?" ":"")+w+(e&&!/^[\s.,!?:]/.test(e)?" ":"");
+  t.value=b+ins+e;t.focus();t.selectionStart=t.selectionEnd=(b+ins).length;
+  t.dispatchEvent(new Event("input",{bubbles:true}));
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)act(b.dataset.act,b.dataset.v)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("s")){e.preventDefault();e.target.click()}});
+document.addEventListener("input",e=>{
+  if(e.target.id!=="ans")return;
+  const s=S(),a=s.a[s.step][s.tab];a.text=e.target.value;
+  /* 인정된 답을 고치면 다시 확인받는다 */
+  if(a.ok){a.ok=null;a.res=null;$("#fb").innerHTML=feedback();$('[data-act="hint"]').disabled=a.hint>=3;const t=$(`[data-k="tab${s.tab}"]`);t.textContent=TYPES[s.tab].n}
+});
+document.addEventListener("change",e=>{const i=e.target.dataset.mark;if(i===undefined)return;
+  const s=S(),a=s.a[s.step][s.tab];a.marks[i]=e.target.checked;$('[data-act="accept"]').disabled=!a.marks.every(Boolean)});
+document.addEventListener("toggle",e=>{const d=e.target.dataset&&e.target.dataset.d;if(cur!==null&&(d==="vocab"||d==="gloss")&&e.target.isConnected)S()[d]=e.target.open},true);
+addEventListener("beforeunload",e=>{if(states.some(s=>["ko","en"].some(l=>Object.values(s.a[l]).some(a=>a.text.trim()))))e.preventDefault()});
+render();
+</script>
+</body>
+</html>
